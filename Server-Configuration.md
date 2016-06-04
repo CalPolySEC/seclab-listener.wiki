@@ -17,7 +17,7 @@ stream {
 
 # systemd
 
-``/etc/system
+``/etc/systemd/system/seclab.service``
 
 ```systemd
 [Unit]
