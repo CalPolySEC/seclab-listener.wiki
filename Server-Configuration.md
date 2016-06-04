@@ -19,7 +19,7 @@ stream {
 
 ``/etc/init.d/seclab``
 
-```systemd
+```bash
 #!/bin/sh
 ### BEGIN INIT INFO
 # Provides:          seclab
