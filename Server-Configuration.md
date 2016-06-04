@@ -10,7 +10,7 @@ stream {
         ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
 
-        proxy_pass localhost:5000;
+        proxy_pass unix:/home/seclab/seclab.sock;
     }
 }
 ```
