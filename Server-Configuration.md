@@ -1,14 +1,20 @@
+This configuration builds on the existing setup described in the [Website Server Configuration docs](https://github.com/WhiteHatCP/thewhitehat.club/wiki/Server-Configuration).
+
 # nginx
 
-We're assuming that nginx has been installed and configured according to the [Website deployment docs](#nginx).
-
-We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config path.
-
 ```nginx
-
+stream {
+    server {
+        listen 1234 ssl;
+        ssl_protocols TLSv1.2;
+        proxy_pass localhost:1235;
+    }
+}
 ```
 
 # systemd
+
+todo
 
 # Repo setup
 
@@ -28,6 +34,5 @@ And the hook for ``.git/hooks/post-receive``:
 #!/bin/sh
 cd ..
 GIT_DIR=.git git checkout -f
-jekyll build --destination /var/www/thewhitehat.club/
-find /var/www/thewhitehat.club/ -name "*.css" -o -name "*.html" | xargs zopfli -v --i1000 $1
+# todo
 ```
