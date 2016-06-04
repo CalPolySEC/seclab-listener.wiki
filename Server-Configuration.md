@@ -6,8 +6,11 @@ This configuration builds on the existing setup described in the [Website Server
 stream {
     server {
         listen 1234 ssl;
-        ssl_protocols TLSv1.2;
-        proxy_pass localhost:1235;
+
+        ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
+
+        proxy_pass localhost:5000;
     }
 }
 ```
