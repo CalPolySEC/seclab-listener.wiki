@@ -5,7 +5,7 @@ This configuration builds on the existing setup described in the [Website Server
 ```nginx
 stream {
     server {
-        listen 1234 ssl;
+        listen 31337 ssl;
 
         ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
