@@ -142,8 +142,18 @@ And the hook for ``.git/hooks/post-receive``:
 
 ```sh
 #!/bin/sh
+set -e
 cd ..
 PATH=/usr/lib/go-1.6/bin:$PATH
 GIT_DIR=.git git checkout -f
+sudo /etc/init.d/seclab stop
+echo "Building..."
 GOPATH=~/go go build -o /home/seclab/seclab github.com/WhiteHatCP/seclab-listener
+sudo /etc/init.d/seclab start
+```
+
+We need to allow git to restart seclab. Using ``visudo``:
+
+```
+git ALL=NOPASSWD: /etc/init.d/seclab
 ```
