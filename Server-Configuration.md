@@ -22,20 +22,14 @@ stream {
 ```bash
 #! /bin/sh
 ### BEGIN INIT INFO
-# Provides:          skeleton
+# Provides:          seclab
 # Required-Start:    $remote_fs $syslog
 # Required-Stop:     $remote_fs $syslog
 # Default-Start:     2 3 4 5
 # Default-Stop:      0 1 6
-# Short-Description: Example initscript
-# Description:       This file should be used to construct scripts to be
-#                    placed in /etc/init.d.
+# Short-Description: Seclab Bot Listener
+# Description:       Seclab Bot Listener
 ### END INIT INFO
-
-# Author: Foo Bar <foobar@baz.org>
-#
-# Please remove the "Author" lines above and replace them
-# with your own name if you copy and modify this script.
 
 # Do NOT "set -e"
 
@@ -44,8 +38,9 @@ PATH=/sbin:/usr/sbin:/bin:/usr/bin
 DESC="Description of the service"
 NAME=seclab
 DAEMON=/home/seclab/$NAME
-DAEMON_ARGS="/home/seclab/data/key /var/www/seclab/status.svg /var/www/seclab/open.svg /var/www/seclab/closed.svg"
+DAEMON_ARGS="data/key /var/www/seclab/status.svg /var/www/seclab/open.svg /var/www/seclab/closed.svg"
 DAEMON_UID=seclab:nginx
+DIR=/home/seclab
 PIDFILE=/var/run/$NAME.pid
 SCRIPTNAME=/etc/init.d/$NAME
 
@@ -72,9 +67,9 @@ do_start()
 	#   0 if daemon has been started
 	#   1 if daemon was already running
 	#   2 if daemon could not be started
-	start-stop-daemon --start --quiet --chuid $DAEMON_UID --make-pidfile --pidfile $PIDFILE --background --exec $DAEMON --test > /dev/null \
+	start-stop-daemon --start --quiet --chuid $DAEMON_UID --chdir "$DIR" --make-pidfile --pidfile $PIDFILE --background --exec $DAEMON --test > /dev/null \
 		|| return 1
-	start-stop-daemon --start --quiet --chuid $DAEMON_UID --make-pidfile --pidfile $PIDFILE --background --exec $DAEMON -- \
+	start-stop-daemon --start --quiet --chuid $DAEMON_UID --chdir "$DIR" --make-pidfile --pidfile $PIDFILE --background --exec $DAEMON -- \
 		$DAEMON_ARGS \
 		|| return 2
 	# Add code here, if necessary, that waits for the process to be ready
